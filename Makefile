@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -std=c11 -Iinclude -Wall -Wextra -Wuninitialized -O0 -g -fsanitize=address,undefined -mcmodel=medium
+CFLAGS = -std=c89 -pedantic -Iinclude -Wall -Wextra -Wuninitialized -O0 -g -fsanitize=address,undefined -mcmodel=medium
 
 TARGETS = floko
 

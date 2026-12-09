@@ -12,3 +12,24 @@
 | uint64_t	    | 64 bits	    | 0                             <>      18,446,744,073,709,551,615  |
 +---------------+---------------+-------------------------------------------------------------------+
 */
+
+
+
+
+unsigned char      u8
+unsigned short     u16
+unsigned int       u32
+unsigned long      u64
+
+signed char        i8
+signed short       i16
+signed int         i32
+signed long        i64
+
+float              f32
+double             f64
+
+typedef u8         b8
+#define TRUE  1
+#define FALSE 0
+

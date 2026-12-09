@@ -1,25 +1,25 @@
 #include <stdio.h>
-#include <stdint.h>
+#include "types.h" 
 
-void age(uint8_t* a){
-    printf("(just about to touch %p, which currently has the value of %d\n", (void *)&a, *a);
+void age(u8* a){
+    printf("just about to touch %p, which currently has the value of %d\n", (void *)&a, *a);
     *a = (*a) + 1;
 }
 
-void name(uint8_t n[10]){
-    for (uint8_t i = 0; i < 10; i++){
-        //printf("%c", n[i]);
-        printf("%c", *(*n[+1]));
-    }
-    printf(".\n");
-}
-
 int main(){
+
+    u8 myage = 48;
+    u8 fname[10] = { 'B', 'r', 'u', 'n', 'o' };
+    u8 lname[10] = { 'F', 'e', 'r', 'r', 'e', 'i', 'r', 'a' };
+    u8 *page = &myage;
+    u8 *p = &lname[0];
+    u8 i;
+    
     printf("Welcome to floko!\n");
-    uint8_t myage = 48;
-    uint8_t *page = &myage;
     age(page);
     printf("now, my age changed to %d\n", myage);
-    uint8_t myname[10] = { 'B', 'r', 'u', 'n', 'o' };
-    name(myname); 
+
+    for(i = 0; i < 10; i++) printf("val[%d]:\t%c\n", i, fname[i]);
+    for(i = 0; i < 10; i++) printf("val[%d]:\t%c\n", i, *(p+i));
+    return 0;
 }
