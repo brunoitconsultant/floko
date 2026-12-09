@@ -1,3 +1,14 @@
-This is going to be a new database Project.
-Floko will aim to be a database running in the cloud like Snowflake. Anf Floko is a shorthand for Floco de Neve, which is the portuguese word for Snowflake.
-
+/*
++---------------+---------------+---------------------------------------------------------------+
+| Type	        | Width	        | Typical Range                                                 |
++---------------+---------------+---------------------------------------------------------------+
+| int8_t	    | 8 bits	    | -128                        <>      127                       |
+| uint8_t	    | 8 bits	    | 0                           <>      255                       |
+| int16_t	    | 16 bits	    | -32,768                     <>      32,767                    |
+| uint16_t	    | 16 bits	    | 0                           <>      65,535                    |
+| int32_t	    | 32 bits	    | -2,147,483,648              <>      2,147,483,647             |
+| uint32_t	    | 32 bits	    | 0                           <>      4,294,967,295             |
+| int64_t	    | 64 bits	    | -9,223,372,036,854,775,808  <> 9,223,372,036,854,775,807      |
+| uint64_t	    | 64 bits	    | 0 to 18,446,744,073,709,551,615                               |
++---------------+---------------+---------------------------------------------------------------+
+*/
