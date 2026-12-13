@@ -11,10 +11,10 @@
     Col3:           Hash
 */
 
-typedef u8 ptr[MAX_TOKENS][SCHEMA];
-u8      tokens[MAX_DOCS][MAX_TOKENS][SCHEMA] = { { { '\0' } } } ;
-void    initialize(u8 doc, u8 token, u8 schema, ptr *toks);
-void    printall(ptr *toks);
+typedef u16 ptr[MAX_TOKENS][SCHEMA];
+u16         tokens[MAX_DOCS][MAX_TOKENS][SCHEMA] = { { { '\0' } } } ;
+void        initialize(u8 doc, u8 token, u8 schema, ptr *toks);
+void        printall(ptr *toks);
 
 int main(){
     u8 d, t, s;
@@ -27,11 +27,7 @@ int main(){
 }
 
 void initialize(u8 doc, u8 token, u8 schema, ptr *toks){
-    /**(*(*(toks + doc) + token) + schema) = schema;*/
-    if      (schema = 0) *(*(*(toks + doc) + token) + schema) = doc;
-    else if (schema = 1) *(*(*(toks + doc) + token) + schema) = token;
-    else if (schema = 2) *(*(*(toks + doc) + token) + schema) = schema;
-    else if (schema = 3) *(*(*(toks + doc) + token) + schema) = 1978;
+    *(*(*(toks + doc) + token) + schema) = schema;
 }
 
 void printall(ptr *toks){
