@@ -2,6 +2,12 @@
 #define TYPES_H
 
 typedef unsigned char      u8;
+
+
+
+
+
+/*
 typedef unsigned short     u16;
 typedef unsigned int       u32;
 typedef unsigned long      u64;
@@ -17,5 +23,5 @@ typedef double             f64;
 typedef u8                 b8;
 #define TRUE  1
 #define FALSE 0
-
+*/
 #endif
