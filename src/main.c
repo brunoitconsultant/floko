@@ -15,16 +15,16 @@ int main(){
     r = &q;
     printf("\nVariable '***r':\n\taddress:\t%p\n\tvalue:\t\t%p\n\tderef:\t\t%u\n", (void *)&r, (void *)r, ***r);
 
-    printf("\nVariable 'collection':\n\taddress:\t%p\n\tlength:\t\t%lu (items) * %lu (bytes each) = %lu (total bytes in mem.)\n\tderef:\t\t%u\n"
+    printf("\nVariable 'collection':\n\taddress:\t%p\n\tlength:\t\t%lu (items) X %lu (bytes each) = %lu (total bytes in mem.)\n\tderef:\t\t%u\n"
         , (void *)collection
-        , (sizeof(collection) / sizeof(collection[0]))
+        , (sizeof(collection) / sizeof(*collection))
         , sizeof(*collection)
         , sizeof(collection)
-        , *(collection));
+        , *collection);
  
     pc = collection;
     printf("\nVariable 'pc':\n\taddress:\t%p\n\tvalue:\t\t%p\n\tderef:\n", (void *)&pc, (void *)pc);
-    for(c = 0 ; c < (sizeof(collection) / sizeof(collection[0])); c++)
+    for(c = 0 ; c < (sizeof(collection) / sizeof(*collection)); c++)
         printf("\t + Item '%u'\n\t    address:\t%p\n\t    value:\t%u\n", c, (void *)(collection + c), *(collection + c));
 
     return 0;
