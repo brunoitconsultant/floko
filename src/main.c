@@ -3,7 +3,7 @@
 #include "shapes.h" 
 
 int main(){
-    printf("Welcome to Floko\n");      
-
+    
+    printf("Hello, floko!\n");
     return 0;
 }

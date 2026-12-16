@@ -16,14 +16,6 @@
 +---------------------------+---------------+-------------------------------------------------------------------+
 */
 
-
-Database
-    > Table
-        > Schema
-
-
-
-
 void play(){
     u32 i = 10, c, *p, *pc1, (*pc2)[3], **q, ***r;
     u32 collection1D[5] = { 100, 200, 300, 400, 500 };
@@ -55,4 +47,30 @@ void play(){
     printf("Pointer in %p, has the value %u\n", (void *)pc2, *(*pc2));
     printf("\n0: %p\t%u\n", (void *)collection2D, *(*collection2D));
     printf("1: %p\t%u\n", (void *)(collection2D + 1), *(*(collection2D + 1)));
+}
+
+int play2(){
+
+    int i, *pi;
+    int ci[10], *pci;
+    int c2di[4][4], *pc2di;
+
+    i = 1; pi = &i;
+    printf("i:\n\taddress\t=> %p\n\tvalue\t=> %d\n", (void*)&i, i);
+    printf("*pi:\n\taddress\t=> %p\n\tvalue\t=> %p\n\tderef\t=> %d\n", (void*)&pi, (void*)pi, *pi);
+
+    pci = ci;
+    *pci = 10; *(pci + 1) = 20;
+    printf("ci:\n\taddress\t=> %p\n\tvalue\t=> %d\n\tmore\t=> %p\n", (void*)&ci, *ci, (void*)(ci + 1));
+
+    c2di[0][0] = 100; c2di[0][1] = 200;
+    pc2di = *c2di;
+    printf("c2di:\n\taddress\t=> %p\n\tvalue\t=> %d\n", (void*)c2di, *(*c2di));
+    printf("pc2di:\n\taddress\t=> %p\n\tvalue\t=> %p\n\tderef\t=> %d\n\tmore\t=> %d\n", (void*)&pc2di, (void*)pc2di, *pc2di, *(pc2di + 1));
+
+    int aa[5][5]; aa[0][0] = 1978;
+    int (*pp)[5];
+    pp = aa;
+    printf("_________%d\n", **pp);
+    return 0;
 }
