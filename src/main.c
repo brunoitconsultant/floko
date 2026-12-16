@@ -3,16 +3,19 @@
 #include "shapes.h" 
 #include "colors.h" 
 
-void draw();
+void draw(u8 *p);
 
 int main(){
     
-    draw(); 
+    draw(&a1);
     return 0;
 }
 
-void draw(){
-    int i, c; 
+void draw(u8 *p){
+
+    printf("a1\n\taddress\t=>%p\n\tderef\t=>%c\n", p, *p);
+
+    u8 i, c; 
     for(i = 0; i < 4; i++){
         for(c = 0; c < 4; c++){
             if(a1[i][c] == 'G')
