@@ -3,8 +3,11 @@
 #include "shapes.h" 
 #include "colors.h"
 
-void draw(u8 (*p)[4]);
-u8 raw();
+void    draw(u8 (*p)[4]);
+int     ioctl(int, unsigned long, ...);
+u8      raw();
+long    read(int, void *, unsigned long);
+long    write(int, const void *, unsigned long);
 
 int main(){
 
@@ -23,14 +26,16 @@ void draw(u8 (*p)[4]){
     u8 r, c;
     for(r = 0; r < 4; r++){
         for(c = 0; c < 4; c++){
-            if      (*(*(p + r) + c) == 'T') printf("%s", CLR_T);
-            else if (*(*(p + r) + c) == 'A') printf("%s", CLR_A);
-            else if (*(*(p + r) + c) == 'B') printf("%s", CLR_B);
-            else if (*(*(p + r) + c) == 'C') printf("%s", CLR_C);
-            else if (*(*(p + r) + c) == 'D') printf("%s", CLR_D);
-            else if (*(*(p + r) + c) == 'E') printf("%s", CLR_E);
-            else if (*(*(p + r) + c) == 'F') printf("%s", CLR_F);
-            else if (*(*(p + r) + c) == 'G') printf("%s", CLR_G);
+            switch (*(*(p + r) + c)) {
+                case 'T': printf("%s", CLR_T); break;
+                case 'A': printf("%s", CLR_A); break;
+                case 'B': printf("%s", CLR_B); break;
+                case 'C': printf("%s", CLR_C); break;
+                case 'D': printf("%s", CLR_D); break;
+                case 'E': printf("%s", CLR_E); break;
+                case 'F': printf("%s", CLR_F); break;
+                case 'G': printf("%s", CLR_G); break;
+            }
         }
         printf("\n");
     }
@@ -43,6 +48,7 @@ u8 raw(){
     for (i = 0; i < 16; i++) r[i] = o[i];
     r[0] &= ~02400u; r[1] &= ~1u; r[3] &= ~0100013u;
     ioctl(0, 0x5404, r);
-    for (c; read(0, &c, 1) == 1 && c != 'q';) write(1, &c, 1);
+    for (c = 'q'; read(0, &c, 1) == 1 && c != 'q';) write(1, &c, 1);
     ioctl(0, 0x5404, o);
+    return 0;
 }
