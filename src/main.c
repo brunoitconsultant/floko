@@ -3,26 +3,29 @@
 #include "shapes.h" 
 #include "colors.h" 
 
-void draw(u8 *p);
+void draw(u8 (*p)[4]);
 
 int main(){
     
-    draw(&a1);
+    draw(a1);
+    draw(b1);   draw(b2);   draw(b3);   draw(b4);
+    draw(c1);   draw(c2);   draw(c3);   draw(c4);
+    draw(d1);   draw(d2);
+    draw(e1);   draw(e2);
+    draw(f1);   draw(f2);
+    draw(g1);   draw(g2);   draw(g3);   draw(g4);
+
     return 0;
 }
 
-void draw(u8 *p){
-
-    printf("a1\n\taddress\t=>%p\n\tderef\t=>%c\n", p, *p);
-
-    u8 i, c; 
-    for(i = 0; i < 4; i++){
+void draw(u8 (*p)[4]){
+    u8 r, c;
+    for(r = 0; r < 4; r++){
         for(c = 0; c < 4; c++){
-            if(a1[i][c] == 'G')
-                printf("%s", GREY);
-            else if(a1[i][c] == 'B')
-                printf("%s", BLUE);
+            if      (*(*(p + r) + c) == 'G') printf("%s", TRANSPARENT);
+            else if (*(*(p + r) + c) == 'B') printf("%s", BLUE);
         }
         printf("\n");
     }
+    printf("\n");
 }
