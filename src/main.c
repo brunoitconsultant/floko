@@ -22,8 +22,14 @@ void draw(u8 (*p)[4]){
     u8 r, c;
     for(r = 0; r < 4; r++){
         for(c = 0; c < 4; c++){
-            if      (*(*(p + r) + c) == 'G') printf("%s", TRANSPARENT);
-            else if (*(*(p + r) + c) == 'B') printf("%s", BLUE);
+            if      (*(*(p + r) + c) == 'T') printf("%s", CLR_T);
+            else if (*(*(p + r) + c) == 'A') printf("%s", CLR_A);
+            else if (*(*(p + r) + c) == 'B') printf("%s", CLR_B);
+            else if (*(*(p + r) + c) == 'C') printf("%s", CLR_C);
+            else if (*(*(p + r) + c) == 'D') printf("%s", CLR_D);
+            else if (*(*(p + r) + c) == 'E') printf("%s", CLR_E);
+            else if (*(*(p + r) + c) == 'F') printf("%s", CLR_F);
+            else if (*(*(p + r) + c) == 'G') printf("%s", CLR_G);
         }
         printf("\n");
     }
