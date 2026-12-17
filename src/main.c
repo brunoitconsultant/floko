@@ -18,6 +18,7 @@ int main(){
     draw(e1);   draw(e2);
     draw(f1);   draw(f2);
     draw(g1);   draw(g2);   draw(g3);   draw(g4);
+    /*raw();*/
 
     return 0;
 }
@@ -43,12 +44,20 @@ void draw(u8 (*p)[4]){
 }
 
 u8 raw(){
-    u32 o[16], r[16], i; u8 c;
+    u32 o[16], r[16], i; u8 c, prev1 = 0, prev2 = 0;
     if (ioctl(0, 0x5401, o)) return 1;
     for (i = 0; i < 16; i++) r[i] = o[i];
     r[0] &= ~02400u; r[1] &= ~1u; r[3] &= ~0100013u;
     ioctl(0, 0x5404, r);
-    for (c = 'q'; read(0, &c, 1) == 1 && c != 'q';) write(1, &c, 1);
+    for (c = 'q'; read(0, &c, 1) == 1 && c != 'q';) {
+        write(1, &c, 1);
+        if (prev2 == 27 && prev1 == '[' &&
+            (c == 'A' || c == 'B' || c == 'C' || c == 'D')) {
+            write(1, CLR_A "\033[2D", sizeof(CLR_A "\033[2D") - 1);
+        }
+        prev2 = prev1;
+        prev1 = c;
+    }
     ioctl(0, 0x5404, o);
     return 0;
 }
