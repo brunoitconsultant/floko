@@ -1,12 +1,13 @@
 #include <stdio.h>
 #include "types.h" 
 #include "shapes.h" 
-#include "colors.h" 
+#include "colors.h"
 
 void draw(u8 (*p)[4]);
+u8 raw();
 
 int main(){
-    
+
     draw(a1);
     draw(b1);   draw(b2);   draw(b3);   draw(b4);
     draw(c1);   draw(c2);   draw(c3);   draw(c4);
@@ -34,4 +35,14 @@ void draw(u8 (*p)[4]){
         printf("\n");
     }
     printf("\n");
+}
+
+u8 raw(){
+    u32 o[16], r[16], i; u8 c;
+    if (ioctl(0, 0x5401, o)) return 1;
+    for (i = 0; i < 16; i++) r[i] = o[i];
+    r[0] &= ~02400u; r[1] &= ~1u; r[3] &= ~0100013u;
+    ioctl(0, 0x5404, r);
+    for (c; read(0, &c, 1) == 1 && c != 'q';) write(1, &c, 1);
+    ioctl(0, 0x5404, o);
 }
